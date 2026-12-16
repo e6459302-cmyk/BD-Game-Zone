@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BD Gaming Zone - Free Fire Tournament</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+      background-color: #111827;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 450px;
+      background-color: #F2F5F3;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 78px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.45);
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+    .live-dot { animation: pulse-dot 1.2s infinite; }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#042f24] via-[#064e3b] to-[#022c22] text-white max-w-[450px] mx-auto">
+    <div class="w-24 h-24 rounded-3xl bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mb-4 shadow-lg shadow-emerald-500/30">
+      <svg class="w-14 h-14 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+    </div>
+    <span class="px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold tracking-widest uppercase mb-1">FREE FIRE ESPORTS</span>
+    <h1 class="text-3xl font-extrabold tracking-wide text-white drop-shadow">BD GAMING <span class="text-amber-400">ZONE</span></h1>
+    <p class="text-xs text-emerald-200 mt-1 tracking-widest uppercase">Play • Win • Instant Withdraw</p>
+    <div class="mt-8 w-44 h-1.5 bg-emerald-950 rounded-full overflow-hidden">
+      <div id="splashBar" class="h-full bg-amber-400 w-1/3 transition-all duration-700"></div>
+    </div>
+  </div>
+
+  <!-- AUTH SCREEN (LOGIN & REGISTER) -->
+  <div id="authScreen" class="hidden fixed inset-0 z-40 bg-[#F2F5F3] max-w-[450px] mx-auto overflow-y-auto flex flex-col justify-between">
+    <div>
+      <!-- Top Banner -->
+      <div class="bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#047857] text-white pt-10 pb-12 px-6 rounded-b-[32px] shadow-md text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 border border-emerald-300/40 flex items-center justify-center mb-3 shadow">
+          <span class="text-2xl font-extrabold text-amber-300">BGZ</span>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-wide">BD Gaming Zone</h1>
+        <p class="text-xs text-emerald-100 mt-1">বাংলাদেশের সেরা ফ্রি ফায়ার টুর্নামেন্ট প্ল্যাটফর্ম</p>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="px-4 -mt-6">
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100">
+          <!-- Tabs -->
+          <div class="grid grid-cols-2 bg-gray-100 p-1 rounded-xl mb-5">
+            <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-sm font-bold bg-[#059669] text-white shadow-sm transition">লগইন (Login)</button>
+            <button id="tabRegBtn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-sm font-bold text-gray-600 transition">রেজিস্টার (Sign Up)</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">মোবাইল নাম্বার অথবা ইউজারনেম</label>
+              <input type="text" id="loginIdentifier" required placeholder="যেমন: 01745902810 বা Emonali" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#059669]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">পাসওয়ার্ড</label>
+              <input type="password" id="loginPassword" required placeholder="আপনার পাসওয়ার্ড দিন" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#059669]" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow transition">লগইন করুন</button>
+            
+            <div class="pt-2 border-t border-gray-100 text-center">
+              <button type="button" onclick="quickDemoLogin()" class="text-xs font-semibold text-[#059669] underline">দ্রুত টেস্ট করতে Demo User Login করুন</button>
+            </div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">আপনার নাম / গেম নেম</label>
+              <input type="text" id="regName" required placeholder="যেমন: Emonali" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#059669]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Free Fire UID</label>
+              <input type="number" id="regUid" required placeholder="যেমন: 6679396873" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#059669]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">মোবাইল নাম্বার (bKash/Nagad)</label>
+              <input type="tel" id="regPhone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#059669]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">নতুন পাসওয়ার্ড</label>
+              <input type="password" id="regPassword" required placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#059669]" />
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-800 font-medium">
+              🎁 নতুন অ্যাকাউন্ট খুললেই পাচ্ছেন <b>২০ টাকা ওয়েলকাম বোনাস!</b>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow transition">অ্যাকাউন্ট তৈরি করুন</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center py-4 text-xs text-gray-400">
+      BD Gaming Zone © 2026 • 24/7 Support
+    </div>
+  </div>
+
+  <!-- TOP STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-white px-3.5 py-2.5 flex items-center justify-between shadow-sm border-b border-gray-100">
+    <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('play')">
+      <div class="w-8 h-8 rounded-lg bg-[#059669] text-white font-extrabold text-xs flex items-center justify-center shadow-sm">BGZ</div>
+      <span class="font-bold text-gray-900 text-base tracking-tight">BD Gaming Zone</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openAdminModal()" class="bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition active:scale-95">Admin</button>
+      <button onclick="switchTab('profile')" class="bg-[#FEF3C7] border border-amber-300 text-amber-800 text-xs font-bold px-2.5 py-1.5 rounded-full flex items-center gap-1 shadow-sm">
+        <span class="w-4 h-4 rounded-full bg-amber-400 text-white text-[10px] flex items-center justify-center font-extrabold">৳</span>
+        <span id="headerBalance">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWS -->
+  <main id="mainViews" class="p-3.5">
+
+    <!-- ==================== 1. PLAY TAB ==================== -->
+    <div id="view-play" class="space-y-3.5">
+      <!-- Home Category View -->
+      <div id="playHome">
+        <!-- Diamond Topup Banner -->
+        <div onclick="switchTab('shop')" class="cursor-pointer bg-gradient-to-r from-[#059669] to-[#10B981] rounded-2xl p-3.5 text-white shadow-sm mb-3 relative overflow-hidden">
+          <div class="flex items-center gap-2 font-bold text-sm">
+            <span class="text-cyan-200 text-base">💎</span>
+            <span>DIAMOND TOP UP – ফ্রি তে ডায়মন্ড টপআপ করতে এখানে ক্লিক করুন</span>
+          </div>
+          <p class="text-[11px] text-emerald-50 mt-1 font-medium">দ্রুত ডেলিভারি • ১০০% বিশ্বস্ত • ২৪/৭ সাপোর্ট</p>
+        </div>
+
+        <!-- Support Card -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-bold text-gray-800 text-sm">কোনো সাহায্য দরকার?</h3>
+            <p class="text-xs text-gray-500 mt-0.5">• ২৪/৭ কাস্টমার সাপোর্ট</p>
+          </div>
+          <button onclick="showToast('সাপোর্ট হোয়াটসঅ্যাপ ও টেলিগ্রাম ২৪/৭ খোলা আছে!')" class="bg-[#059669] text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-sm">
+            <span>যোগাযোগ</span>
+            <span>›</span>
+          </button>
+        </div>
+
+        <!-- Live Matches Pill Button -->
+        <button onclick="openCategory('ALL')" class="w-full bg-white border border-gray-200 rounded-xl py-2.5 px-4 flex items-center justify-center gap-2 shadow-sm mb-4 active:scale-[0.99] transition">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 live-dot"></span>
+          <span class="text-xs font-extrabold text-red-600 tracking-wide">• LIVE MATCHES - এখানে দেখুন</span>
+        </button>
+
+        <!-- Section Title -->
+        <h2 class="font-extrabold text-gray-900 text-base mb-2.5 tracking-tight">FREE FIRE</h2>
+
+        <!-- 2-Column Game Mode Grid -->
+        <div class="grid grid-cols-2 gap-3" id="categoryGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Category Match List Sub-View -->
+      <div id="playCategoryView" class="hidden space-y-3">
+        <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl shadow-sm border border-gray-100">
+          <button onclick="backToCategories()" class="flex items-center gap-1.5 text-gray-800 font-bold text-sm">
+            <span class="text-lg">←</span>
+            <span id="selectedCategoryTitle">BR MATCHES</span>
+          </button>
+          <span id="selectedCategoryBadge" class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0 Matches</span>
+        </div>
+
+        <div id="categoryMatchList" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 2. SHOP TAB ==================== -->
+    <div id="view-shop" class="hidden space-y-3">
+      <div class="bg-gradient-to-r from-[#059669] to-[#10B981] rounded-2xl p-4 text-white shadow-sm">
+        <div class="flex items-center gap-2 font-bold text-base">
+          <span>💎</span>
+          <span>DIAMOND TOP UP</span>
+        </div>
+        <p class="text-xs text-emerald-50 mt-1">১০০% বিশ্বাসের সাথে ডায়মন্ড টপআপ করুন। সরাসরি আপনার UID তে ডায়মন্ড চলে যাবে।</p>
+      </div>
+
+      <div id="shopItemsList" class="space-y-2.5">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== 3. MY MATCHES TAB ==================== -->
+    <div id="view-mymatches" class="hidden space-y-3">
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-between">
+        <h2 class="font-extrabold text-gray-900 text-base">My Joined Matches</h2>
+        <span id="myMatchesCount" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0 Joined</span>
+      </div>
+      <div id="myMatchesList" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== 4. RESULTS TAB ==================== -->
+    <div id="view-results" class="hidden space-y-3">
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-between">
+        <h2 class="font-extrabold text-gray-900 text-base">Match Results & Winners</h2>
+        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Completed</span>
+      </div>
+      <div id="resultsList" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== 5. PROFILE TAB ==================== -->
+    <div id="view-profile" class="hidden space-y-3">
+      <!-- Green Profile Banner -->
+      <div class="bg-[#059669] rounded-2xl p-4 text-white shadow-sm text-center">
+        <h2 id="profName" class="text-xl font-extrabold tracking-wide">Player</h2>
+        <p class="text-xs text-emerald-100 mt-0.5">UID: <span id="profUid">000000</span> | Phone: <span id="profPhone">01700000000</span></p>
+        <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-emerald-400/30">
+          <div>
+            <div id="profMatchCount" class="text-base font-extrabold">0</div>
+            <div class="text-[11px] text-emerald-100">ম্যাচ জয়েন করেছেন</div>
+          </div>
+          <div>
+            <div class="text-base font-extrabold">BDT <span id="profBalance">0</span></div>
+            <div class="text-[11px] text-emerald-100">ব্যালেন্স</div>
+          </div>
+          <div>
+            <div class="text-base font-extrabold"><span id="profWon">0</span> TK</div>
+            <div class="text-[11px] text-emerald-100">এখন পর্যন্ত জিতেছেন</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deposit & Withdraw Quick Action Buttons -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="openDepositModal()" class="bg-white border border-emerald-200 rounded-xl py-3 px-3 flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+          <span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#059669] flex items-center justify-center font-bold text-sm">+</span>
+          <span class="text-xs font-extrabold text-gray-800">Add Money (ডিপোজিট)</span>
+        </button>
+        <button onclick="openWithdrawModal()" class="bg-white border border-amber-200 rounded-xl py-3 px-3 flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+          <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">৳</span>
+          <span class="text-xs font-extrabold text-gray-800">Withdraw টাকা</span>
+        </button>
+      </div>
+
+      <!-- Profile Menu List -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 divide-y divide-gray-100 overflow-hidden">
+        <button onclick="openWithdrawModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-[#059669] flex items-center justify-center font-bold">💳</span>
+            <span class="text-sm font-bold text-gray-800">Withdraw (Min 100 TK)</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <button onclick="openTxModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">🧾</span>
+            <span class="text-sm font-bold text-gray-800">Transaction History</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <button onclick="openEditProfileModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">👤</span>
+            <span class="text-sm font-bold text-gray-800">My Profile (নাম/UID বদলান)</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <button onclick="openRulesModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold">📘</span>
+            <span class="text-sm font-bold text-gray-800">All Rules</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <button onclick="openTopPlayersModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-yellow-50 text-yellow-600 flex items-center justify-center font-bold">🏆</span>
+            <span class="text-sm font-bold text-gray-800">Top Players</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <button onclick="openAdminModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-gray-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold">🛡️</span>
+            <span class="text-sm font-bold text-gray-800">Admin Panel</span>
+          </div>
+          <span class="text-gray-400 font-bold">›</span>
+        </button>
+
+        <button onclick="handleLogout()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-red-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold">🚪</span>
+            <span class="text-sm font-bold text-red-600">লগআউট (Logout)</span>
+          </div>
+          <span class="text-red-400 font-bold">›</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 z-30 w-full max-w-[450px] bg-white border-t border-gray-200 grid grid-cols-5 py-1.5 px-1 shadow-lg">
+    <button onclick="switchTab('shop')" id="nav-shop" class="flex flex-col items-center justify-center py-1 text-gray-500">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      <span class="text-[11px] font-bold">Shop</span>
+    </button>
+    <button onclick="switchTab('play')" id="nav-play" class="flex flex-col items-center justify-center py-1 text-[#059669]">
+      <div class="bg-emerald-100 px-3.5 py-0.5 rounded-full mb-0.5">
+        <svg class="w-5 h-5 text-[#059669]" fill="currentColor" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      </div>
+      <span class="text-[11px] font-extrabold">Play</span>
+    </button>
+    <button onclick="switchTab('mymatches')" id="nav-mymatches" class="flex flex-col items-center justify-center py-1 text-gray-500">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <span class="text-[11px] font-bold">My Matches</span>
+    </button>
+    <button onclick="switchTab('results')" id="nav-results" class="flex flex-col items-center justify-center py-1 text-gray-500">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span class="text-[11px] font-bold">Results</span>
+    </button>
+    <button onclick="switchTab('profile')" id="nav-profile" class="flex flex-col items-center justify-center py-1 text-gray-500">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span class="text-[11px] font-bold">Profile</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. IMPORTANT NOTICE / RULES POPUP -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
+      <h3 class="font-extrabold text-gray-900 text-base mb-2">জরুরী নোটিশ ও নিয়মাবলী</h3>
+      <p class="text-sm text-gray-700 leading-relaxed">
+        টুর্নামেন্ট নিয়ম: হ্যাক/প্যানেল/টিম-আপ সম্পূর্ণ নিষিদ্ধ। রুম পাসওয়ার্ড অন্যকে দিলে আইডি ব্যান হতে পারে। ম্যাচ শুরুর ১০ মিনিট আগে Room Details বাটনে ক্লিক করে আইডি ও পাসওয়ার্ড সংগ্রহ করুন।
+      </p>
+      <div class="mt-4 flex justify-end">
+        <button onclick="closeModal('rulesModal')" class="text-[#059669] font-extrabold text-sm px-4 py-1.5 rounded-lg hover:bg-emerald-50">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ROOM DETAILS MODAL -->
+  <div id="roomDetailsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-gray-900 text-base">🔑 Room ID & Password</h3>
+        <button onclick="closeModal('roomDetailsModal')" class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+      </div>
+      <div id="roomDetailsContent" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- 3. DEPOSIT MODAL -->
+  <div id="depositModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-gray-900 text-base">Add Money (ডিপোজিট)</h3>
+        <button onclick="closeModal('depositModal')" class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+      </div>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 mb-3 text-xs text-emerald-900">
+        <p class="font-bold">নিচের নাম্বারে Send Money করুন (bKash / Nagad):</p>
+        <div class="flex items-center justify-between mt-1.5 bg-white px-3 py-2 rounded-lg border border-emerald-200">
+          <span id="depositAdminNumber" class="font-extrabold text-sm text-[#059669]">01745902810</span>
+          <button onclick="copyAdminNumber()" class="bg-[#059669] text-white text-[11px] font-bold px-2.5 py-1 rounded">Copy</button>
+        </div>
+        <p class="mt-1.5 text-[11px] text-emerald-700 font-semibold">🎉 স্পেশাল অফার: ডিপোজিট অ্যাপ্রুভ হলে ১০% এক্সট্রা বোনাস পাবেন!</p>
+      </div>
+      <form onsubmit="submitDeposit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">পেমেন্ট মেথড</label>
+          <select id="depMethod" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+            <option value="bKash">bKash (বিকাশ)</option>
+            <option value="Nagad">Nagad (নগদ)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">পরিমাণ (টাকা)</label>
+          <input type="number" id="depAmount" min="10" required placeholder="যেমন: 100" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">আপনার সেন্ডার নাম্বার / TrxID</label>
+          <input type="text" id="depSender" required placeholder="যেমন: 017XXXXXXXX বা TrxID" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#059669] text-white font-bold text-sm shadow">ডিপোজিট রিকোয়েস্ট পাঠান</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. WITHDRAW MODAL -->
+  <div id="withdrawModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-gray-900 text-base">Withdraw Money</h3>
+        <button onclick="closeModal('withdrawModal')" class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-gray-600 mb-3">আপনার বর্তমান ব্যালেন্স: <b class="text-[#059669]">BDT <span id="wdModalBal">0</span></b> (সর্বনিম্ন ১০০ টাকা)</p>
+      <form onsubmit="submitWithdraw(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">পেমেন্ট মেথড</label>
+          <select id="wdMethod" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">রিসিভ নাম্বার</label>
+          <input type="tel" id="wdPhone" required placeholder="017XXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">টাকার পরিমাণ (Min 100 TK)</label>
+          <input type="number" id="wdAmount" min="100" required placeholder="100" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#059669] text-white font-bold text-sm shadow">উইথড্র রিকোয়েস্ট পাঠান</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. TRANSACTION HISTORY MODAL -->
+  <div id="txModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-gray-900 text-base">Transaction History</h3>
+        <button onclick="closeModal('txModal')" class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+      </div>
+      <div id="txListContainer" class="space-y-2 overflow-y-auto pr-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- 6. EDIT PROFILE MODAL -->
+  <div id="editProfileModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-gray-900 text-base">My Profile আপডেট</h3>
+        <button onclick="closeModal('editProfileModal')" class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveProfileEdit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">আপনার নাম</label>
+          <input type="text" id="editNameInput" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Free Fire UID</label>
+          <input type="number" id="editUidInput" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#059669] text-white font-bold text-sm">সেভ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. TOP PLAYERS MODAL -->
+  <div id="topPlayersModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-gray-900 text-base">🏆 Top Players</h3>
+        <button onclick="closeModal('topPlayersModal')" class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+      </div>
+      <div id="topPlayersList" class="space-y-2 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- 8. ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 max-w-[450px] mx-auto">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-gray-900 text-lg">Admin Panel</h3>
+        <button onclick="closeModal('adminLoginModal')" class="w-7 h-7 rounded-full bg-red-100 text-red-600 font-bold">✕</button>
+      </div>
+      <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Admin Password</label>
+          <input type="password" id="adminPassInput" required placeholder="Enter admin password" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-400 text-sm focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow">Login Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. FULL ADMIN DASHBOARD MODAL -->
+  <div id="adminDashboardModal" class="hidden fixed inset-0 z-50 bg-gray-100 max-w-[450px] mx-auto overflow-y-auto">
+    <div class="sticky top-0 z-20 bg-white px-4 py-3 flex items-center justify-between border-b border-gray-200 shadow-sm">
+      <div>
+        <h2 class="font-extrabold text-gray-900 text-base">Admin Control Panel</h2>
+        <p class="text-[11px] text-[#059669] font-bold">সকল ম্যাচ, পেমেন্ট ও ইউজার নিয়ন্ত্রণ</p>
+      </div>
+      <button onclick="closeModal('adminDashboardModal')" class="w-8 h-8 rounded-full bg-red-100 text-red-600 font-extrabold text-sm">✕</button>
+    </div>
+
+    <!-- Admin Sub-Tabs -->
+    <div class="bg-white px-3 py-2 border-b border-gray-200 grid grid-cols-3 gap-1.5 sticky top-[57px] z-20">
+      <button id="admTabMatches" onclick="switchAdminTab('matches')" class="py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white">Matches & ID</button>
+      <button id="admTabRequests" onclick="switchAdminTab('requests')" class="py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700">Deposit/Withdraw</button>
+      <button id="admTabUsers" onclick="switchAdminTab('users')" class="py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700">App & Users</button>
+    </div>
+
+    <div class="p-3.5 space-y-4 pb-16">
+      <!-- ADMIN TAB 1: MATCHES & ROOM ID -->
+      <div id="adminSectionMatches" class="space-y-4">
+        <!-- Create Match Card -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+          <h3 class="font-extrabold text-gray-900 text-sm mb-3">Create New Match</h3>
+          <form onsubmit="adminCreateMatch(event)" class="space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600">Category</label>
+              <select id="admMatchCat" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold">
+                <option value="BR MATCH">BR MATCH</option>
+                <option value="BR SURVIVAL">BR SURVIVAL</option>
+                <option value="CLASH SQUAD">CLASH SQUAD</option>
+                <option value="CS 2 VS 2">CS 2 VS 2</option>
+                <option value="LONE WOLF 2V2">LONE WOLF 2V2</option>
+                <option value="LONE WOLF 1 VS 1">LONE WOLF 1 VS 1</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600">Match Title</label>
+              <input type="text" id="admMatchTitle" required value="Duo Time | Mobile | Regular" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600">Entry Fee (TK)</label>
+                <input type="number" id="admMatchFee" required value="10" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600">Win Prize (TK)</label>
+                <input type="number" id="admMatchPrize" required value="405" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600">Per Kill (TK)</label>
+                <input type="number" id="admMatchKill" required value="5" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600">Total Spots (48 or 8)</label>
+                <input type="number" id="admMatchSpots" required value="48" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600">Starts In Text</label>
+              <input type="text" id="admMatchTime" required value="01h:15m:00s" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#059669] text-white font-bold text-xs shadow">Add Match</button>
+          </form>
+        </div>
+
+        <!-- Set Room ID & Manage Matches -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+          <h3 class="font-extrabold text-gray-900 text-sm mb-3">Set Room ID, Cancel & Delete Match</h3>
+          <div id="adminMatchList" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: DEPOSIT & WITHDRAW REQUESTS -->
+      <div id="adminSectionRequests" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+          <h3 class="font-extrabold text-gray-900 text-sm mb-2">Pending Deposits (ডিপোজিট রিকোয়েস্ট)</h3>
+          <div id="adminDepositList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+          <h3 class="font-extrabold text-gray-900 text-sm mb-2">Pending Withdrawals (উইথড্র রিকোয়েস্ট)</h3>
+          <div id="adminWithdrawList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: APP SETTINGS & USERS -->
+      <div id="adminSectionUsers" class="hidden space-y-4">
+        <!-- Payment Number -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+          <h3 class="font-extrabold text-gray-900 text-sm mb-2">Payment Number (bKash/Nagad)</h3>
+          <input type="text" id="admPaymentNumInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm mb-2" />
+          <button onclick="adminUpdatePaymentNum()" class="w-full py-2.5 rounded-xl bg-[#059669] text-white font-bold text-xs">Update Number</button>
+        </div>
+
+        <!-- Registered Users Control -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+          <h3 class="font-extrabold text-gray-900 text-sm mb-2">All Registered Users (ইউজার নিয়ন্ত্রণ)</h3>
+          <div id="adminUserList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+    Message
+  </div>
+
+</div>
+
+<script>
+  // ==================== INITIAL DATA & STATE ====================
+  const ADMIN_PASS = "emon4271";
+  const STORAGE_KEY = "bd_gaming_zone_v2";
+
+  const defaultData = {
+    paymentNumber: "01745902810",
+    currentUserId: null,
+    users: [
+      {
+        id: "u1",
+        name: "Emonali",
+        uid: "6679396873",
+        phone: "01745902810",
+        password: "1234",
+        balance: 160,
+        won: 450,
+        joinedMatches: ["168400"]
+      }
+    ],
+    matches: [
+      {
+        id: "168400",
+        category: "BR MATCH",
+        title: "Duo Time | Mobile | Regular",
+        date: "2026-12-14 at 10:20 AM",
+        prize: 405,
+        type: "Duo",
+        fee: 10,
+        perKill: 5,
+        map: "Bermuda",
+        version: "MOBILE",
+        totalSpots: 48,
+        joinedCount: 2,
+        startsIn: "01h:11m:43s",
+        roomId: "99281746",
+        roomPass: "KBD77",
+        status: "upcoming"
+      },
+      {
+        id: "168401",
+        category: "BR MATCH",
+        title: "Solo Time | Mobile | Regular",
+        date: "2026-12-14 at 10:40 AM",
+        prize: 405,
+        type: "Solo",
+        fee: 10,
+        perKill: 5,
+        map: "Bermuda",
+        version: "MOBILE",
+        totalSpots: 48,
+        joinedCount: 0,
+        startsIn: "02h:51m:41s",
+        roomId: "",
+        roomPass: "",
+        status: "upcoming"
+      },
+      {
+        id: "168426",
+        category: "CLASH SQUAD",
+        title: "CS 4 VS 4 | Mobile | Regular",
+        date: "2026-12-14 at 11:00 AM",
+        prize: 150,
+        type: "Squad",
+        fee: 20,
+        perKill: 0,
+        map: "Bermuda",
+        version: "MOBILE",
+        totalSpots: 8,
+        joinedCount: 2,
+        startsIn: "00h:45m:00s",
+        roomId: "44112233",
+        roomPass: "CS88",
+        status: "upcoming"
+      },
+      {
+        id: "168450",
+        category: "LONE WOLF 2V2",
+        title: "Lone Wolf 2 VS 2 [ 1,3 vs 2,4 ]",
+        date: "2026-12-14 at 11:30 AM",
+        prize: 80,
+        type: "Duo",
+        fee: 15,
+        perKill: 0,
+        map: "Iron Cage",
+        version: "MOBILE",
+        totalSpots: 4,
+        joinedCount: 2,
+        startsIn: "00h:30m:00s",
+        roomId: "66778899",
+        roomPass: "LW22",
+        status: "upcoming"
+      }
+    ],
+    results: [
+      {
+        id: "168100",
+        title: "BR Solo Evening Showdown",
+        date: "2026-12-13 at 09:00 PM",
+        winner: "Emon4271",
+        kills: 8,
+        totalPrize: 445
+      },
+      {
+        id: "168105",
+        title: "CS 4v4 Night Clash",
+        date: "2026-12-13 at 10:30 PM",
+        winner: "BD_Sniper Squad",
+        kills: 14,
+        totalPrize: 300
+      }
+    ],
+    shopItems: [
+      { id: "s1", title: "25 Diamonds UID", price: 25 },
+      { id: "s2", title: "115 Diamonds UID", price: 85 },
+      { id: "s3", title: "240 Diamonds UID", price: 175 },
+      { id: "s4", title: "Weekly Membership", price: 160 },
+      { id: "s5", title: "Monthly Membership", price: 780 }
+    ],
+    transactions: [
+      {
+        id: "tx1",
+        userId: "u1",
+        userName: "Emonali",
+        type: "deposit",
+        method: "bKash",
+        amount: 100,
+        sender: "01745902810",
+        status: "pending",
+        date: "2026-12-15 05:30 PM"
+      }
+    ]
+  };
+
+  let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+  let activeCategory = "ALL";
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  }
+
+  function getCurrentUser() {
+    return appState.users.find(u => u.id === appState.currentUserId) || null;
+  }
+
+  // ==================== SPLASH & AUTH ====================
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      document.getElementById("splashBar").style.width = "100%";
+    }, 200);
+
+    setTimeout(() => {
+      document.getElementById("splashScreen").classList.add("hidden");
+      checkAuth();
+    }, 1100);
+  });
+
+  function checkAuth() {
+    const user = getCurrentUser();
+    if (!user) {
+      document.getElementById("authScreen").classList.remove("hidden");
+    } else {
+      document.getElementById("authScreen").classList.add("hidden");
+      renderAll();
+      // Show rules popup once per session
+      if (!sessionStorage.getItem("rules_shown")) {
+        openModal("rulesModal");
+        sessionStorage.setItem("rules_shown", "1");
+      }
+    }
+  }
+
+  function switchAuthTab(tab) {
+    const loginForm = document.getElementById("loginForm");
+    const regForm = document.getElementById("registerForm");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabRegBtn = document.getElementById("tabRegBtn");
+
+    if (tab === "login") {
+      loginForm.classList.remove("hidden");
+      regForm.classList.add("hidden");
+      tabLoginBtn.className = "py-2 rounded-lg text-sm font-bold bg-[#059669] text-white shadow-sm transition";
+      tabRegBtn.className = "py-2 rounded-lg text-sm font-bold text-gray-600 transition";
+    } else {
+      loginForm.classList.add("hidden");
+      regForm.classList.remove("hidden");
+      tabRegBtn.className = "py-2 rounded-lg text-sm font-bold bg-[#059669] text-white shadow-sm transition";
+      tabLoginBtn.className = "py-2 rounded-lg text-sm font-bold text-gray-600 transition";
+    }
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const idf = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+    const pass = document.getElementById("loginPassword").value.trim();
+
+    const user = appState.users.find(
+      u => (u.phone.toLowerCase() === idf || u.name.toLowerCase() === idf) && u.password === pass
+    );
+
+    if (!user) {
+      showToast("ভুল নাম্বার অথবা পাসওয়ার্ড!");
+      return;
+    }
+    appState.currentUserId = user.id;
+    saveState();
+    showToast("স্বাগতম, " + user.name + "!");
+    checkAuth();
+  }
+
+  function quickDemoLogin() {
+    appState.currentUserId = appState.users[0].id;
+    saveState();
+    showToast("Demo অ্যাকাউন্টে লগইন হয়েছে!");
+    checkAuth();
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const uid = document.getElementById("regUid").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const password = document.getElementById("regPassword").value.trim();
+
+    if (appState.users.some(u => u.phone === phone)) {
+      showToast("এই নাম্বার দিয়ে আগেই অ্যাকাউন্ট খোলা আছে!");
+      return;
+    }
+
+    const newUser = {
+      id: "u" + Date.now(),
+      name,
+      uid,
+      phone,
+      password,
+      balance: 20, // 20 TK Welcome Bonus
+      won: 0,
+      joinedMatches: []
+    };
+
+    appState.users.push(newUser);
+    appState.currentUserId = newUser.id;
+    appState.transactions.unshift({
+      id: "tx" + Date.now(),
+      userId: newUser.id,
+      userName: newUser.name,
+      type: "bonus",
+      method: "Welcome Bonus",
+      amount: 20,
+      sender: "System",
+      status: "approved",
+      date: new Date().toLocaleString()
+    });
+    saveState();
+    showToast("রেজিস্ট্রেশন সফল! ২০ টাকা বোনাস যোগ হয়েছে।");
+    checkAuth();
+  }
+
+  function handleLogout() {
+    appState.currentUserId = null;
+    saveState();
+    showToast("সফলভাবে লগআউট হয়েছে");
+    checkAuth();
+  }
+
+  // ==================== NAVIGATION ====================
+  function switchTab(tab) {
+    ["shop", "play", "mymatches", "results", "profile"].forEach(t => {
+      document.getElementById("view-" + t).classList.add("hidden");
+      const navBtn = document.getElementById("nav-" + t);
+      navBtn.classList.remove("text-[#059669]");
+      navBtn.classList.add("text-gray-500");
+    });
+
+    document.getElementById("view-" + tab).classList.remove("hidden");
+    const activeBtn = document.getElementById("nav-" + tab);
+    activeBtn.classList.remove("text-gray-500");
+    activeBtn.classList.add("text-[#059669]");
+
+    if (tab === "play") {
+      backToCategories();
+    }
+    renderAll();
+  }
+
+  // ==================== RENDERING ====================
+  function renderAll() {
+    const user = getCurrentUser();
+    if (!user) return;
+
+    // Header & Profile
+    document.getElementById("headerBalance").textContent = user.balance;
+    document.getElementById("profName").textContent = user.name;
+    document.getElementById("profUid").textContent = user.uid;
+    document.getElementById("profPhone").textContent = user.phone;
+    document.getElementById("profBalance").textContent = user.balance;
+    document.getElementById("profMatchCount").textContent = user.joinedMatches.length;
+    document.getElementById("profWon").textContent = user.won;
+    document.getElementById("depositAdminNumber").textContent = appState.paymentNumber;
+
+    renderCategoryGrid();
+    renderShop();
+    renderMyMatches();
+    renderResults();
+  }
+
+  function renderCategoryGrid() {
+    const categories = [
+      { key: "BR MATCH", tag: "FREE FIRE", sub: "BATTLE ROYALE", bg: "from-emerald-700 to-teal-900" },
+      { key: "BR SURVIVAL", tag: "FREE FIRE", sub: "SOLO SURVIVAL", bg: "from-amber-600 to-orange-800" },
+      { key: "CLASH SQUAD", tag: "CLASH", sub: "SQUAD 4V4", bg: "from-rose-700 to-red-900" },
+      { key: "CS 2 VS 2", tag: "CS", sub: "2 VS 2", bg: "from-blue-700 to-indigo-900" },
+      { key: "LONE WOLF 2V2", tag: "LONE WOLF", sub: "2V2 DUO", bg: "from-purple-700 to-violet-900" },
+      { key: "LONE WOLF 1 VS 1", tag: "LONE WOLF", sub: "1 VS 1", bg: "from-cyan-700 to-sky-900" }
+    ];
+
+    const grid = document.getElementById("categoryGrid");
+    grid.innerHTML = categories.map(cat => {
+      const count = appState.matches.filter(m => m.category === cat.key && m.status !== "cancelled").length;
+      return `
+        <div onclick="openCategory('${cat.key}')" class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 active:scale-95 transition">
+          <div class="h-24 bg-gradient-to-br ${cat.bg} p-3 flex flex-col justify-between text-white relative">
+            <span class="self-start bg-black/40 text-[9px] font-bold px-2 py-0.5 rounded uppercase">${cat.tag}</span>
+            <div class="font-extrabold text-sm leading-tight drop-shadow">${cat.sub}</div>
+          </div>
+          <div class="p-2.5">
+            <div class="font-extrabold text-gray-900 text-xs">${cat.key}</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">${count} matches found</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openCategory(catKey) {
+    activeCategory = catKey;
+    document.getElementById("playHome").classList.add("hidden");
+    document.getElementById("playCategoryView").classList.remove("hidden");
+    document.getElementById("selectedCategoryTitle").textContent = catKey === "ALL" ? "ALL LIVE MATCHES" : catKey;
+    renderCategoryMatches();
+  }
+
+  function backToCategories() {
+    document.getElementById("playCategoryView").classList.add("hidden");
+    document.getElementById("playHome").classList.remove("hidden");
+  }
+
+  function renderCategoryMatches() {
+    const user = getCurrentUser();
+    const list = appState.matches.filter(m => activeCategory === "ALL" || m.category === activeCategory);
+    document.getElementById("selectedCategoryBadge").textContent = list.length + " Matches";
+
+    const container = document.getElementById("categoryMatchList");
+    if (list.length === 0) {
+      container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-gray-500 font-bold">এই ক্যাটাগরিতে বর্তমানে কোনো ম্যাচ নেই।</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map(m => {
+      const isJoined = user.joinedMatches.includes(m.id);
+      const isCancelled = m.status === "cancelled";
+      const spotsLeft = Math.max(0, m.totalSpots - m.joinedCount);
+      const progressPct = Math.min(100, Math.round((m.joinedCount / m.totalSpots) * 100));
+
+      let actionBtn = "";
+      if (isCancelled) {
+        actionBtn = `<button disabled class="px-4 py-1.5 rounded-xl bg-red-100 text-red-600 text-xs font-extrabold">Cancelled</button>`;
+      } else if (isJoined) {
+        actionBtn = `<button onclick="showToast('আপনি ইতিমধ্যে এই ম্যাচে জয়েন আছেন!')" class="px-4 py-1.5 rounded-xl bg-[#059669] text-white text-xs font-extrabold shadow-sm">Joined ✓</button>`;
+      } else if (spotsLeft === 0) {
+        actionBtn = `<button disabled class="px-4 py-1.5 rounded-xl bg-gray-200 text-gray-500 text-xs font-extrabold">Full</button>`;
+      } else {
+        actionBtn = `<button onclick="joinMatch('${m.id}')" class="px-5 py-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-extrabold shadow-sm active:scale-95 transition">Join</button>`;
+      }
+
+      return `
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-extrabold text-gray-900 text-sm">${m.title}</h3>
+              <p class="text-[11px] text-gray-500 mt-0.5">${m.date}</p>
+            </div>
+            <span class="text-xs font-extrabold text-[#059669]">#${m.id}</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center my-3 py-2 bg-gray-50 rounded-xl">
+            <div>
+              <div class="text-[10px] font-bold text-gray-400">WIN PRIZE</div>
+              <div class="text-xs font-extrabold text-gray-900 mt-0.5">${m.prize} TK</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-gray-400">ENTRY TYPE</div>
+              <div class="text-xs font-extrabold text-gray-900 mt-0.5">${m.type}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-gray-400">ENTRY FEE</div>
+              <div class="text-xs font-extrabold text-gray-900 mt-0.5">${m.fee} TK</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-gray-400">PER KILL</div>
+              <div class="text-xs font-extrabold text-gray-900 mt-0.5">${m.perKill} TK</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-gray-400">MAP</div>
+              <div class="text-xs font-extrabold text-gray-900 mt-0.5">${m.map}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-gray-400">VERSION</div>
+              <div class="text-xs font-extrabold text-gray-900 mt-0.5">${m.version}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex-1">
+              <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="h-full bg-[#059669]" style="width:${progressPct}%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] mt-1 font-bold">
+                <span class="text-red-500">Only ${spotsLeft} spots are left</span>
+                <span class="text-gray-600">${m.joinedCount}/${m.totalSpots}</span>
+              </div>
+            </div>
+            ${actionBtn}
+          </div>
+
+          <div class="flex items-center justify-between pt-2.5 border-t border-gray-100 text-xs font-bold">
+            <button onclick="openRoomDetails('${m.id}')" class="text-gray-700 flex items-center gap-1 hover:text-[#059669]">
+              <span>🔑</span> <span>Room Details ▾</span>
+            </button>
+            <button onclick="showToast('১ম পুরস্কার: ${m.prize} TK | প্রতি কিল: ${m.perKill} TK')" class="text-gray-700 flex items-center gap-1 hover:text-amber-600">
+              <span>🏆</span> <span>Total Prize Details ▾</span>
+            </button>
+          </div>
+
+          <div class="mt-2.5 bg-[#ECFDF5] text-[#059669] text-center py-1.5 rounded-xl text-[11px] font-extrabold">
+            🕒 STARTS IN - ${m.startsIn}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function joinMatch(matchId) {
+    const user = getCurrentUser();
+    const match = appState.matches.find(m => m.id === matchId);
+    if (!match || match.status === "cancelled") return;
+
+    if (user.joinedMatches.includes(matchId)) {
+      showToast("আপনি ইতিমধ্যে জয়েন করেছেন!");
+      return;
+    }
+
+    if (user.balance < match.fee) {
+      showToast("পর্যাপ্ত ব্যালেন্স নেই! অনুগ্রহ করে Add Money করুন।");
+      openDepositModal();
+      return;
+    }
+
+    user.balance -= match.fee;
+    user.joinedMatches.push(matchId);
+    match.joinedCount += 1;
+
+    appState.transactions.unshift({
+      id: "tx" + Date.now(),
+      userId: user.id,
+      userName: user.name,
+      type: "match_join",
+      method: "Match #" + match.id,
+      amount: match.fee,
+      sender: "Wallet",
+      status: "approved",
+      date: new Date().toLocaleString()
+    });
+
+    saveState();
+    renderAll();
+    renderCategoryMatches();
+    showToast("ম্যাচে জয়েন সফল হয়েছে! -" + match.fee + " TK");
+  }
+
+  function openRoomDetails(matchId) {
+    const user = getCurrentUser();
+    const match = appState.matches.find(m => m.id === matchId);
+    const isJoined = user.joinedMatches.includes(matchId);
+
+    const box = document.getElementById("roomDetailsContent");
+    if (!isJoined) {
+      box.innerHTML = `
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-amber-900 font-semibold text-xs leading-relaxed">
+          ⚠️ রুম আইডি ও পাসওয়ার্ড দেখতে হলে আপনাকে আগে এই ম্যাচে <b>Join</b> করতে হবে।
+        </div>
+      `;
+    } else if (!match.roomId) {
+      box.innerHTML = `
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-blue-900 font-semibold text-xs leading-relaxed">
+          ⏳ অ্যাডমিন এখনো রুম আইডি ও পাসওয়ার্ড দেননি। ম্যাচ শুরুর ১০ মিনিট আগে এখানে আপডেট হয়ে যাবে।
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-gray-600 font-bold">Room ID:</span>
+            <span class="font-extrabold text-base text-[#059669]">${match.roomId}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-gray-600 font-bold">Password:</span>
+            <span class="font-extrabold text-base text-amber-600">${match.roomPass}</span>
+          </div>
+        </div>
+        <button onclick="navigator.clipboard?.writeText('ID: ${match.roomId} | Pass: ${match.roomPass}'); showToast('Room ID ও Password কপি হয়েছে!')" class="w-full py-2.5 rounded-xl bg-[#059669] text-white font-bold text-xs">Copy ID & Password</button>
+      `;
+    }
+    openModal("roomDetailsModal");
+  }
+
+  // ==================== SHOP, MY MATCHES, RESULTS ====================
+  function renderShop() {
+    const user = getCurrentUser();
+    const container = document.getElementById("shopItemsList");
+    container.innerHTML = appState.shopItems.map(item => `
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 flex items-center justify-between">
+        <div>
+          <h4 class="font-extrabold text-gray-900 text-sm">${item.title}</h4>
+          <p class="text-[11px] text-gray-500 mt-0.5">UID: ${user.uid}</p>
+        </div>
+        <button onclick="buyDiamond('${item.id}')" class="bg-[#059669] hover:bg-[#047857] text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-sm active:scale-95 transition">
+          ${item.price} TK
+        </button>
+      </div>
+    `).join("");
+  }
+
+  function buyDiamond(itemId) {
+    const user = getCurrentUser();
+    const item = appState.shopItems.find(i => i.id === itemId);
+    if (user.balance < item.price) {
+      showToast("ব্যালেন্স কম আছে! আগে Add Money করুন।");
+      openDepositModal();
+      return;
+    }
+    user.balance -= item.price;
+    appState.transactions.unshift({
+      id: "tx" + Date.now(),
+      userId: user.id,
+      userName: user.name,
+      type: "topup",
+      method: item.title,
+      amount: item.price,
+      sender: "UID: " + user.uid,
+      status: "approved",
+      date: new Date().toLocaleString()
+    });
+    saveState();
+    renderAll();
+    showToast(item.title + " অর্ডার সফল হয়েছে!");
+  }
+
+  function renderMyMatches() {
+    const user = getCurrentUser();
+    const joined = appState.matches.filter(m => user.joinedMatches.includes(m.id));
+    document.getElementById("myMatchesCount").textContent = joined.length + " Joined";
+
+    const container = document.getElementById("myMatchesList");
+    if (joined.length === 0) {
+      container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-gray-500 font-bold">আপনি এখনো কোনো ম্যাচে জয়েন করেননি।</div>`;
+      return;
+    }
+
+    container.innerHTML = joined.map(m => `
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 space-y-2">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${m.category}</span>
+            <h4 class="font-extrabold text-gray-900 text-sm mt-1">${m.title}</h4>
+          </div>
+          <span class="text-xs font-extrabold text-[#059669]">#${m.id}</span>
+        </div>
+        <div class="text-xs text-gray-600 flex justify-between">
+          <span>Entry: <b>${m.fee} TK</b></span>
+          <span>Prize: <b>${m.prize} TK</b></span>
+          <span>Status: <b class="${m.status === 'cancelled' ? 'text-red-600' : 'text-[#059669]'}">${m.status === 'cancelled' ? 'Cancelled (Refunded)' : 'Joined'}</b></span>
+        </div>
+        <button onclick="openRoomDetails('${m.id}')" class="w-full py-2 rounded-xl bg-emerald-50 text-[#059669] font-extrabold text-xs border border-emerald-200">
+          🔑 View Room ID & Password
+        </button>
+      </div>
+    `).join("");
+  }
+
+  function renderResults() {
+    const container = document.getElementById("resultsList");
+    container.innerHTML = appState.results.map(r => `
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100">
+        <div class="flex justify-between items-center">
+          <h4 class="font-extrabold text-gray-900 text-sm">${r.title}</h4>
+          <span class="text-xs font-bold text-gray-400">#${r.id}</span>
+        </div>
+        <p class="text-[11px] text-gray-500 mt-0.5">${r.date}</p>
+        <div class="mt-2.5 bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
+          <div>
+            <span class="text-amber-700 font-bold">🏆 Winner:</span>
+            <b class="text-gray-900 ml-1">${r.winner}</b>
+          </div>
+          <div class="font-extrabold text-[#059669]">Won ${r.totalPrize} TK</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // ==================== DEPOSIT, WITHDRAW & PROFILE MODALS ====================
+  function openDepositModal() {
+    document.getElementById("depositAdminNumber").textContent = appState.paymentNumber;
+    openModal("depositModal");
+  }
+
+  function copyAdminNumber() {
+    navigator.clipboard?.writeText(appState.paymentNumber);
+    showToast("নাম্বার কপি হয়েছে: " + appState.paymentNumber);
+  }
+
+  function submitDeposit(e) {
+    e.preventDefault();
+    const user = getCurrentUser();
+    const method = document.getElementById("depMethod").value;
+    const amount = Number(document.getElementById("depAmount").value);
+    const sender = document.getElementById("depSender").value.trim();
+
+    appState.transactions.unshift({
+      id: "tx" + Date.now(),
+      userId: user.id,
+      userName: user.name,
+      type: "deposit",
+      method,
+      amount,
+      sender,
+      status: "pending",
+      date: new Date().toLocaleString()
+    });
+    saveState();
+    closeModal("depositModal");
+    e.target.reset();
+    showToast("ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন অ্যাপ্রুভ করলে টাকা যোগ হবে।");
+  }
+
+  function openWithdrawModal() {
+    const user = getCurrentUser();
+    document.getElementById("wdModalBal").textContent = user.balance;
+    openModal("withdrawModal");
+  }
+
+  function submitWithdraw(e) {
+    e.preventDefault();
+    const user = getCurrentUser();
+    const method = document.getElementById("wdMethod").value;
+    const phone = document.getElementById("wdPhone").value.trim();
+    const amount = Number(document.getElementById("wdAmount").value);
+
+    if (amount > user.balance) {
+      showToast("আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই!");
+      return;
+    }
+
+    user.balance -= amount;
+    appState.transactions.unshift({
+      id: "tx" + Date.now(),
+      userId: user.id,
+      userName: user.name,
+      type: "withdraw",
+      method,
+      amount,
+      sender: phone,
+      status: "pending",
+      date: new Date().toLocaleString()
+    });
+    saveState();
+    renderAll();
+    closeModal("withdrawModal");
+    e.target.reset();
+    showToast("উইথড্র রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!");
+  }
+
+  function openTxModal() {
+    const user = getCurrentUser();
+    const myTx = appState.transactions.filter(t => t.userId === user.id);
+    const container = document.getElementById("txListContainer");
+
+    if (myTx.length === 0) {
+      container.innerHTML = `<p class="text-center text-gray-500 py-4">কোনো লেনদেনের ইতিহাস নেই।</p>`;
+    } else {
+      container.innerHTML = myTx.map(t => {
+        const badgeColor = t.status === "approved" ? "bg-emerald-100 text-emerald-800" : t.status === "rejected" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800";
+        return `
+          <div class="p-2.5 rounded-xl border border-gray-200 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-gray-900 uppercase">${t.type} • ${t.method}</div>
+              <div class="text-[10px] text-gray-500">${t.sender} | ${t.date}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-extrabold text-gray-900">${t.amount} TK</div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${t.status}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    openModal("txModal");
+  }
+
+  function openEditProfileModal() {
+    const user = getCurrentUser();
+    document.getElementById("editNameInput").value = user.name;
+    document.getElementById("editUidInput").value = user.uid;
+    openModal("editProfileModal");
+  }
+
+  function saveProfileEdit(e) {
+    e.preventDefault();
+    const user = getCurrentUser();
+    user.name = document.getElementById("editNameInput").value.trim();
+    user.uid = document.getElementById("editUidInput").value.trim();
+    saveState();
+    renderAll();
+    closeModal("editProfileModal");
+    showToast("প্রোফাইল আপডেট হয়েছে!");
+  }
+
+  function openTopPlayersModal() {
+    const sorted = [...appState.users].sort((a, b) => b.won - a.won);
+    document.getElementById("topPlayersList").innerHTML = sorted.map((u, idx) => `
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100">
+        <div class="font-bold text-gray-800">${idx + 1}. ${u.name} <span class="text-[11px] text-gray-400">(${u.uid})</span></div>
+        <div class="font-extrabold text-[#059669]">${u.won} TK</div>
+      </div>
+    `).join("");
+    openModal("topPlayersModal");
+  }
+
+  function openRulesModal() {
+    openModal("rulesModal");
+  }
+
+  // ==================== ADMIN PANEL FUNCTIONS ====================
+  function openAdminModal() {
+    document.getElementById("adminPassInput").value = "";
+    openModal("adminLoginModal");
+  }
+
+  function verifyAdminLogin(e) {
+    e.preventDefault();
+    const pass = document.getElementById("adminPassInput").value.trim();
+    if (pass !== ADMIN_PASS) {
+      showToast("ভুল পাসওয়ার্ড!");
+      return;
+    }
+    closeModal("adminLoginModal");
+    renderAdminDashboard();
+    openModal("adminDashboardModal");
+  }
+
+  function switchAdminTab(tab) {
+    ["matches", "requests", "users"].forEach(t => {
+      document.getElementById("adminSection" + t.charAt(0).toUpperCase() + t.slice(1)).classList.add("hidden");
+    });
+    document.getElementById("admTabMatches").className = "py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700";
+    document.getElementById("admTabRequests").className = "py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700";
+    document.getElementById("admTabUsers").className = "py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700";
+
+    if (tab === "matches") {
+      document.getElementById("adminSectionMatches").classList.remove("hidden");
+      document.getElementById("admTabMatches").className = "py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white";
+    } else if (tab === "requests") {
+      document.getElementById("adminSectionRequests").classList.remove("hidden");
+      document.getElementById("admTabRequests").className = "py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white";
+    } else {
+      document.getElementById("adminSectionUsers").classList.remove("hidden");
+      document.getElementById("admTabUsers").className = "py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white";
+    }
+    renderAdminDashboard();
+  }
+
+  function renderAdminDashboard() {
+    // 1. Admin Match List (Set Room ID, Cancel, Delete)
+    const matchContainer = document.getElementById("adminMatchList");
+    if (appState.matches.length === 0) {
+      matchContainer.innerHTML = `<p class="text-xs text-gray-500">কোনো ম্যাচ নেই।</p>`;
+    } else {
+      matchContainer.innerHTML = appState.matches.map(m => `
+        <div class="p-3 rounded-xl border border-gray-200 bg-gray-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-gray-900">#${m.id} - ${m.title} (${m.joinedCount}/${m.totalSpots})</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded ${m.status === 'cancelled' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${m.status}</span>
+          </div>
+          <div class="grid grid-cols-12 gap-1.5">
+            <input type="text" id="admRoomId_${m.id}" value="${m.roomId}" placeholder="Room ID" class="col-span-5 px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs bg-white" />
+            <input type="text" id="admRoomPass_${m.id}" value="${m.roomPass}" placeholder="Pass" class="col-span-4 px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs bg-white" />
+            <button onclick="adminSaveRoom('${m.id}')" class="col-span-3 bg-[#059669] text-white font-bold text-xs rounded-lg">Save</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="adminCancelMatch('${m.id}')" class="py-1.5 rounded-lg bg-amber-500 text-white font-bold text-[11px]">Cancel & Refund</button>
+            <button onclick="adminDeleteMatch('${m.id}')" class="py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">Delete Match</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 2. Deposit & Withdraw Requests
+    const deposits = appState.transactions.filter(t => t.type === "deposit");
+    document.getElementById("adminDepositList").innerHTML = deposits.length === 0
+      ? `<p class="text-xs text-gray-500">কোনো ডিপোজিট রিকোয়েস্ট নেই।</p>`
+      : deposits.map(d => `
+        <div class="p-2.5 rounded-xl border border-gray-200 text-xs flex items-center justify-between">
+          <div>
+            <div class="font-bold text-gray-900">${d.userName} • ${d.amount} TK (${d.method})</div>
+            <div class="text-[10px] text-gray-500">Sender: ${d.sender} | Status: <b>${d.status}</b></div>
+          </div>
+          ${d.status === "pending" ? `
+            <div class="flex gap-1">
+              <button onclick="adminHandleTx('${d.id}', 'approved')" class="px-2.5 py-1 rounded bg-[#059669] text-white font-bold">Accept</button>
+              <button onclick="adminHandleTx('${d.id}', 'rejected')" class="px-2.5 py-1 rounded bg-red-600 text-white font-bold">Reject</button>
+            </div>
+          ` : `<span class="text-[10px] font-bold text-gray-400 uppercase">${d.status}</span>`}
+        </div>
+      `).join("");
+
+    const withdraws = appState.transactions.filter(t => t.type === "withdraw");
+    document.getElementById("adminWithdrawList").innerHTML = withdraws.length === 0
+      ? `<p class="text-xs text-gray-500">কোনো উইথড্র রিকোয়েস্ট নেই।</p>`
+      : withdraws.map(w => `
+        <div class="p-2.5 rounded-xl border border-gray-200 text-xs flex items-center justify-between">
+          <div>
+            <div class="font-bold text-gray-900">${w.userName} • ${w.amount} TK (${w.method})</div>
+            <div class="text-[10px] text-gray-500">To: ${w.sender} | Status: <b>${w.status}</b></div>
+          </div>
+          ${w.status === "pending" ? `
+            <div class="flex gap-1">
+              <button onclick="adminHandleTx('${w.id}', 'approved')" class="px-2.5 py-1 rounded bg-[#059669] text-white font-bold">Accept</button>
+              <button onclick="adminHandleTx('${w.id}', 'rejected')" class="px-2.5 py-1 rounded bg-red-600 text-white font-bold">Reject</button>
+            </div>
+          ` : `<span class="text-[10px] font-bold text-gray-400 uppercase">${w.status}</span>`}
+        </div>
+      `).join("");
+
+    // 3. Payment Number & Users
+    document.getElementById("admPaymentNumInput").value = appState.paymentNumber;
+    document.getElementById("adminUserList").innerHTML = appState.users.map(u => `
+      <div class="p-2.5 rounded-xl border border-gray-200 text-xs space-y-1.5">
+        <div class="flex justify-between font-bold text-gray-900">
+          <span>${u.name} (UID: ${u.uid})</span>
+          <span class="text-[#059669]">Bal: ${u.balance} TK</span>
+        </div>
+        <div class="text-[10px] text-gray-500">Phone: ${u.phone} | Pass: ${u.password}</div>
+        <div class="flex gap-1.5 pt-1">
+          <button onclick="adminAddUserBal('${u.id}', 50)" class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-bold">+50 TK</button>
+          <button onclick="adminAddUserBal('${u.id}', -50)" class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 font-bold">-50 TK</button>
+          ${u.id !== appState.currentUserId ? `<button onclick="adminDeleteUser('${u.id}')" class="px-2.5 py-1 rounded bg-red-100 text-red-700 font-bold ml-auto">Delete</button>` : ''}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function adminCreateMatch(e) {
+    e.preventDefault();
+    const newMatch = {
+      id: String(Math.floor(168500 + Math.random() * 900)),
+      category: document.getElementById("admMatchCat").value,
+      title: document.getElementById("admMatchTitle").value.trim(),
+      date: new Date().toLocaleDateString() + " • Today",
+      prize: Number(document.getElementById("admMatchPrize").value),
+      type: "Squad",
+      fee: Number(document.getElementById("admMatchFee").value),
+      perKill: Number(document.getElementById("admMatchKill").value),
+      map: "Bermuda",
+      version: "MOBILE",
+      totalSpots: Number(document.getElementById("admMatchSpots").value),
+      joinedCount: 0,
+      startsIn: document.getElementById("admMatchTime").value.trim(),
+      roomId: "",
+      roomPass: "",
+      status: "upcoming"
+    };
+    appState.matches.unshift(newMatch);
+    saveState();
+    renderAll();
+    renderAdminDashboard();
+    showToast("নতুন ম্যাচ তৈরি হয়েছে! #" + newMatch.id);
+  }
+
+  function adminSaveRoom(matchId) {
+    const match = appState.matches.find(m => m.id === matchId);
+    if (!match) return;
+    match.roomId = document.getElementById("admRoomId_" + matchId).value.trim();
+    match.roomPass = document.getElementById("admRoomPass_" + matchId).value.trim();
+    saveState();
+    renderAll();
+    showToast("Room ID ও Password সেভ হয়েছে!");
+  }
+
+  function adminCancelMatch(matchId) {
+    const match = appState.matches.find(m => m.id === matchId);
+    if (!match || match.status === "cancelled") return;
+    match.status = "cancelled";
+    // Refund joined users
+    appState.users.forEach(u => {
+      if (u.joinedMatches.includes(matchId)) {
+        u.balance += match.fee;
+      }
+    });
+    saveState();
+    renderAll();
+    renderAdminDashboard();
+    showToast("ম্যাচ বাতিল ও এন্ট্রি ফি রিফান্ড করা হয়েছে!");
+  }
+
+  function adminDeleteMatch(matchId) {
+    appState.matches = appState.matches.filter(m => m.id !== matchId);
+    appState.users.forEach(u => {
+      u.joinedMatches = u.joinedMatches.filter(id => id !== matchId);
+    });
+    saveState();
+    renderAll();
+    renderAdminDashboard();
+    showToast("ম্যাচটি ডিলিট করা হয়েছে!");
+  }
+
+  function adminHandleTx(txId, decision) {
+    const tx = appState.transactions.find(t => t.id === txId);
+    if (!tx || tx.status !== "pending") return;
+    tx.status = decision;
+    const user = appState.users.find(u => u.id === tx.userId);
+
+    if (user) {
+      if (tx.type === "deposit" && decision === "approved") {
+        const bonus = Math.round(tx.amount * 0.10);
+        user.balance += (tx.amount + bonus);
+      } else if (tx.type === "withdraw" && decision === "rejected") {
+        // Refund rejected withdraw
+        user.balance += tx.amount;
+      }
+    }
+    saveState();
+    renderAll();
+    renderAdminDashboard();
+    showToast("রিকোয়েস্ট " + decision + " করা হয়েছে!");
+  }
+
+  function adminUpdatePaymentNum() {
+    appState.paymentNumber = document.getElementById("admPaymentNumInput").value.trim();
+    saveState();
+    renderAll();
+    showToast("পেমেন্ট নাম্বার আপডেট হয়েছে!");
+  }
+
+  function adminAddUserBal(userId, delta) {
+    const user = appState.users.find(u => u.id === userId);
+    if (!user) return;
+    user.balance = Math.max(0, user.balance + delta);
+    saveState();
+    renderAll();
+    renderAdminDashboard();
+    showToast("ইউজার ব্যালেন্স আপডেট হয়েছে!");
+  }
+
+  function adminDeleteUser(userId) {
+    appState.users = appState.users.filter(u => u.id !== userId);
+    saveState();
+    renderAdminDashboard();
+    showToast("ইউজার ডিলিট করা হয়েছে!");
+  }
+
+  // ==================== MODAL & TOAST HELPERS ====================
+  function openModal(id) {
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add("hidden");
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    box.textContent = msg;
+    box.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      box.classList.add("hidden");
+    }, 2800);
+  }
+</script>
+</body>
+</html>
